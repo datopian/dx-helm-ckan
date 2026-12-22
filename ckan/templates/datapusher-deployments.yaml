@@ -32,6 +32,10 @@ spec:
         imagePullPolicy: {{ .Values.ckan.image.pullPolicy | default "Always" }}
         {{ if .Values.datapusher.env }}
         envFrom:
+          {{- if .Values.datapusher.config }}
+          - configMapRef:
+              name: {{ .Values.general.projectId }}-datapusher-env-config
+          {{- end }}
           - secretRef:
               name: {{ .Values.general.projectId }}-datapusher-envvars
         {{ end }}

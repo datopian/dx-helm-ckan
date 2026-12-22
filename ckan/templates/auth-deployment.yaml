@@ -31,12 +31,20 @@ spec:
           command: ["kratos", "serve", "-c", "/etc/config/kratos/.kratos.yml", "--dev"]
           {{ if .Values.auth.env }}
           envFrom:
+            {{- if .Values.auth.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-auth-env-config
+            {{- end }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-auth-envvars
           {{ end }}
         - name: mailslurper
           image: oryd/mailslurper:latest-smtps
           envFrom:
+            {{- if .Values.auth.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-auth-env-config
+            {{- end }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-auth-envvars
 {{ end }}

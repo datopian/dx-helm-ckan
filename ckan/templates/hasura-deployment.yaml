@@ -30,6 +30,10 @@ spec:
           {{ end }}
           {{ if .Values.hasura.env }}
           envFrom:
+            {{- if .Values.hasura.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-hasura-env-config
+            {{- end }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-hasura-envvars
           {{ end }}

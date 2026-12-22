@@ -28,6 +28,10 @@ spec:
       containers:
         - name: ckan-middleware
           envFrom:
+            {{- if .Values.ckan.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-ckan-env-config
+            {{- end }}
             {{ if .Values.ckan.env }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-ckan-envvars
