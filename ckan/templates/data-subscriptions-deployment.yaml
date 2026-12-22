@@ -27,6 +27,10 @@ spec:
           imagePullPolicy: {{ .Values.dataSubscriptions.image.pullPolicy | default "Always" }}
           {{ if .Values.dataSubscriptions.env }}
           envFrom:
+            {{- if .Values.dataSubscriptions.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-data-subscriptions-env-config
+            {{- end }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-data-subscriptions-envvars
           {{ end }}
@@ -50,6 +54,10 @@ spec:
           command: ["celery", "-A", "data_subscriptions.worker.tasks", "worker", "-B", "--loglevel=DEBUG", "--schedule=/tmp/celerybeat-schedule"]
           {{ if .Values.dataSubscriptions.env }}
           envFrom:
+            {{- if .Values.dataSubscriptions.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-data-subscriptions-env-config
+            {{- end }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-data-subscriptions-envvars
           {{ end }}

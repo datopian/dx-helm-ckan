@@ -31,6 +31,10 @@ spec:
           imagePullPolicy: {{ .Values.dataAPI.image.pullPolicy | default "Always" }}
           {{ if .Values.dataAPI.env }}
           envFrom:
+            {{- if .Values.dataAPI.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-data-api-env-config
+            {{- end }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-data-api-envvars
           {{ end }}

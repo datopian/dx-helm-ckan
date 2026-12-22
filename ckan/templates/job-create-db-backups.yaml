@@ -15,6 +15,10 @@ spec:
           containers:
           - name: job-ckan-db-backup
             envFrom:
+              {{- if .Values.ckan.config }}
+              - configMapRef:
+                  name: {{ .Values.general.projectId }}-ckan-env-config
+              {{- end }}
               - secretRef:
                   name: {{ .Values.general.projectId }}-ckan-envvars
             image: "gcr.io/datopian-dx/minio-postgres:latest"
@@ -31,6 +35,10 @@ spec:
               echo Success
           - name: job-datastore-db-backup
             envFrom:
+              {{- if .Values.ckan.config }}
+              - configMapRef:
+                  name: {{ .Values.general.projectId }}-ckan-env-config
+              {{- end }}
               - secretRef:
                   name: {{ .Values.general.projectId }}-ckan-envvars
             image: "gcr.io/datopian-dx/minio-postgres:latest"

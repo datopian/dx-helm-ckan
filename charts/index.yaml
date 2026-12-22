@@ -3,7 +3,26 @@ entries:
   ckan:
   - apiVersion: v2
     appVersion: 2.11.4
-    created: "2026-10-07T10:58:39.056223+05:00"
+    created: "2026-12-22T14:45:53.846558+05:00"
+    dependencies:
+    - condition: solr.enable
+      name: solr
+      repository: http://storage.googleapis.com/kubernetes-charts-incubator
+      version: 1.5.2
+    - condition: postgresql.enable
+      name: postgresql
+      repository: https://charts.bitnami.com/bitnami
+      version: 9.1.4
+    description: The world's leading Open Source data portal platform.
+    digest: 18fcfc6c9ef2b9cf7e9ddc958cf17ea5a944fc8622b46a85df9f26569dd79330
+    name: ckan
+    type: application
+    urls:
+    - https://raw.githubusercontent.com/datopian/dx-helm-ckan/sealed-charts/charts/ckan-v5.0.4.tgz
+    version: v5.0.4
+  - apiVersion: v2
+    appVersion: 2.11.4
+    created: "2026-12-22T14:45:53.842229+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -22,7 +41,7 @@ entries:
     version: v5.0.3
   - apiVersion: v2
     appVersion: 2.11.4
-    created: "2026-10-06T19:05:24.366345+05:00"
+    created: "2026-12-22T14:45:53.838081+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -41,7 +60,7 @@ entries:
     version: v5.0.2
   - apiVersion: v2
     appVersion: 2.11.4
-    created: "2026-09-02T10:30:30.449128+02:00"
+    created: "2026-12-22T14:45:53.83248+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -60,7 +79,7 @@ entries:
     version: v5.0.1
   - apiVersion: v2
     appVersion: 2.11.4
-    created: "2026-09-02T10:30:30.446325+02:00"
+    created: "2026-12-22T14:45:53.82819+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -79,7 +98,7 @@ entries:
     version: v5.0.0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.443781+02:00"
+    created: "2026-12-22T14:45:53.823179+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -98,7 +117,7 @@ entries:
     version: v3.1.1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.441467+02:00"
+    created: "2026-12-22T14:45:53.819547+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -117,7 +136,7 @@ entries:
     version: v3.1.0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.439466+02:00"
+    created: "2026-12-22T14:45:53.815057+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -136,7 +155,7 @@ entries:
     version: v3.0.2
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.436949+02:00"
+    created: "2026-12-22T14:45:53.811615+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -155,7 +174,7 @@ entries:
     version: v3.0.1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.434861+02:00"
+    created: "2026-12-22T14:45:53.807249+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -174,7 +193,7 @@ entries:
     version: v3.0.0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.432125+02:00"
+    created: "2026-12-22T14:45:53.803263+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -193,7 +212,7 @@ entries:
     version: v2.0.1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.429781+02:00"
+    created: "2026-12-22T14:45:53.79985+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -212,7 +231,7 @@ entries:
     version: v2.0.0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.427448+02:00"
+    created: "2026-12-22T14:45:53.795725+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -231,7 +250,7 @@ entries:
     version: v1.6.0-rc9
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.425186+02:00"
+    created: "2026-12-22T14:45:53.792114+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -250,7 +269,7 @@ entries:
     version: v1.6.0-rc8
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.422666+02:00"
+    created: "2026-12-22T14:45:53.78654+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -269,7 +288,7 @@ entries:
     version: v1.6.0-rc7
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.420501+02:00"
+    created: "2026-12-22T14:45:53.783211+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -288,7 +307,7 @@ entries:
     version: v1.6.0-rc6
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.418077+02:00"
+    created: "2026-12-22T14:45:53.778177+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -307,7 +326,7 @@ entries:
     version: v1.6.0-rc5
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.415574+02:00"
+    created: "2026-12-22T14:45:53.774895+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -326,7 +345,7 @@ entries:
     version: v1.6.0-rc4
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.413123+02:00"
+    created: "2026-12-22T14:45:53.770985+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -345,7 +364,7 @@ entries:
     version: v1.6.0-rc3
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.410562+02:00"
+    created: "2026-12-22T14:45:53.767629+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -364,7 +383,7 @@ entries:
     version: v1.6.0-rc2
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.408502+02:00"
+    created: "2026-12-22T14:45:53.763387+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -383,7 +402,7 @@ entries:
     version: v1.6.0-rc17
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.406074+02:00"
+    created: "2026-12-22T14:45:53.759928+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -402,7 +421,7 @@ entries:
     version: v1.6.0-rc16
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.403347+02:00"
+    created: "2026-12-22T14:45:53.756002+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -421,7 +440,7 @@ entries:
     version: v1.6.0-rc15
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.400796+02:00"
+    created: "2026-12-22T14:45:53.752619+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -440,7 +459,7 @@ entries:
     version: v1.6.0-rc14
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.397836+02:00"
+    created: "2026-12-22T14:45:53.748365+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -459,7 +478,7 @@ entries:
     version: v1.6.0-rc13
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.395033+02:00"
+    created: "2026-12-22T14:45:53.74513+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -478,7 +497,7 @@ entries:
     version: v1.6.0-rc12
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.392784+02:00"
+    created: "2026-12-22T14:45:53.740397+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -497,7 +516,7 @@ entries:
     version: v1.6.0-rc11
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.389989+02:00"
+    created: "2026-12-22T14:45:53.736848+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -516,7 +535,7 @@ entries:
     version: v1.6.0-rc1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.387358+02:00"
+    created: "2026-12-22T14:45:53.732586+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -535,7 +554,7 @@ entries:
     version: v1.6.0-rc0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.384886+02:00"
+    created: "2026-12-22T14:45:53.729029+05:00"
     dependencies:
     - name: solr
       repository: https://charts.bitnami.com/bitnami
@@ -553,7 +572,7 @@ entries:
     version: v1.5.0-rc1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.361632+02:00"
+    created: "2026-12-22T14:45:53.690136+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -572,7 +591,7 @@ entries:
     version: v1.4.10
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.38066+02:00"
+    created: "2026-12-22T14:45:53.722383+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -591,7 +610,7 @@ entries:
     version: v1.4.9
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.378393+02:00"
+    created: "2026-12-22T14:45:53.718867+05:00"
     dependencies:
     - condition: solr.enable
       name: solr
@@ -610,7 +629,7 @@ entries:
     version: v1.4.8
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.375716+02:00"
+    created: "2026-12-22T14:45:53.714705+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -628,7 +647,7 @@ entries:
     version: v1.4.7
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.373491+02:00"
+    created: "2026-12-22T14:45:53.711172+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -646,7 +665,7 @@ entries:
     version: v1.4.6-rc0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.371388+02:00"
+    created: "2026-12-22T14:45:53.706385+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -664,7 +683,7 @@ entries:
     version: v1.4.5
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.368606+02:00"
+    created: "2026-12-22T14:45:53.702676+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -682,7 +701,7 @@ entries:
     version: v1.4.4
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.366095+02:00"
+    created: "2026-12-22T14:45:53.698497+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -700,7 +719,7 @@ entries:
     version: v1.4.3
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.363765+02:00"
+    created: "2026-12-22T14:45:53.695166+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -718,7 +737,7 @@ entries:
     version: v1.4.2
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.35886+02:00"
+    created: "2026-12-22T14:45:53.686547+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -736,7 +755,7 @@ entries:
     version: v1.4.1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.356368+02:00"
+    created: "2026-12-22T14:45:53.682073+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -754,7 +773,7 @@ entries:
     version: v1.4.0
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.353063+02:00"
+    created: "2026-12-22T14:45:53.678403+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -772,7 +791,7 @@ entries:
     version: v1.4.0-rc6
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.350466+02:00"
+    created: "2026-12-22T14:45:53.672765+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -790,7 +809,7 @@ entries:
     version: v1.4.0-rc1
   - apiVersion: v2
     appVersion: 2.8.2
-    created: "2026-09-02T10:30:30.347264+02:00"
+    created: "2026-12-22T14:45:53.668432+05:00"
     dependencies:
     - name: solr
       repository: http://storage.googleapis.com/kubernetes-charts-incubator
@@ -806,4 +825,4 @@ entries:
     urls:
     - https://raw.githubusercontent.com/datopian/dx-helm-ckan/sealed-charts/charts/ckan-v1.3.0.tgz
     version: v1.3.0
-generated: "2026-10-07T10:58:39.052762+05:00"
+generated: "2026-12-22T14:45:53.656841+05:00"

@@ -65,10 +65,18 @@ spec:
           imagePullPolicy: {{ .Values.xloader.image.pullPolicy | default "Always" }}
 
           envFrom:
+            {{- if .Values.ckan.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-ckan-env-config
+            {{- end }}
             {{ if .Values.ckan.env }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-ckan-envvars
             {{ end }}
+            {{- if .Values.xloader.config }}
+            - configMapRef:
+                name: {{ .Values.general.projectId }}-xloader-env-config
+            {{- end }}
             {{ if .Values.xloader.env }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-xloader-envvars
