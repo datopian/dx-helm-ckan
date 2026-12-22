@@ -83,6 +83,12 @@ ckan:
   config: {}
   env: {}
 
+  # Extra existing Secrets to load into the CKAN container via `envFrom` (secretRef),
+  # in addition to the sealed `<projectId>-ckan-envvars`. Use for values NOT managed by
+  # the SealedSecret — e.g. rotator-cronjob-injected DB/S3 credentials kept in a separate
+  # unsealed Secret. List of Secret names (strings).
+  extraEnvFromSecrets: []
+
   spot:
     enabled: false
     hpa:

@@ -107,6 +107,10 @@ spec:
             - secretRef:
                 name: {{ .Values.general.projectId }}-ckan-envvars
             {{ end }}
+            {{- range .Values.ckan.extraEnvFromSecrets }}
+            - secretRef:
+                name: {{ . }}
+            {{- end }}
           {{ if .Values.ckan.runAsRoot }}
           securityContext:
             runAsUser: 0
