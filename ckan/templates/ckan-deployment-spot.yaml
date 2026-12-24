@@ -168,7 +168,7 @@ spec:
 
           volumeMounts:
             {{ if .Values.giftless.enable -}}
-            - name: giftless-configmap
+            - name: {{ ternary "giftless-config" "giftless-configmap" (.Values.general.useSealedSecrets | default false) }}
               mountPath: /config
               readOnly: true
             - name: jwt-keys
@@ -184,7 +184,7 @@ spec:
 
       volumes:
         {{- if .Values.giftless.enable }}
-        - name: giftless-configmap
+        - name: {{ ternary "giftless-config" "giftless-configmap" (.Values.general.useSealedSecrets | default false) }}
           {{- if .Values.general.useSealedSecrets }}
           # NEW BEHAVIOR: Mount the decrypted Sealed Secret
           secret:

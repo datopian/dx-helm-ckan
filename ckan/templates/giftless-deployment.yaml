@@ -1,4 +1,8 @@
 {{- if .Values.giftless.enable -}}
+{{- $env := .Values.giftless.env | default dict -}}
+{{- if .Values.general.useSealedSecrets -}}
+{{- $env = omit $env "GIFTLESS_YAML_CONTENT" -}}
+{{- end -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -27,7 +31,11 @@ spec:
       containers:
       - command: ["uwsgi", "-M", "-T", "--threads", "2", "-p", "2", "--manage-script-name", "--callable", "app", "--http", "0.0.0.0:5000"]
         envFrom:
-          {{ if .Values.giftless.env }}
+          {{- if .Values.giftless.config }}
+          - configMapRef:
+              name: {{ .Values.general.projectId }}-giftless-env-config
+          {{- end }}
+          {{ if $env }}
           - secretRef:
               name: {{ .Values.general.projectId }}-giftless-envvars
           {{ end }}
@@ -64,7 +72,7 @@ spec:
           name: jwt-key-pub
           readOnly: true
         - mountPath: /giftless
-          name: giftless-configmap
+          name: {{ ternary "giftless-config" "giftless-configmap" (.Values.general.useSealedSecrets | default false) }}
           readOnly: true
       dnsPolicy: ClusterFirst
       restartPolicy: Always
@@ -76,9 +84,15 @@ spec:
         secret:
           defaultMode: 420
           secretName: jwt-keys
-      - name: giftless-configmap
+      - name: {{ ternary "giftless-config" "giftless-configmap" (.Values.general.useSealedSecrets | default false) }}
+        {{- if .Values.general.useSealedSecrets }}
+        secret:
+          defaultMode: 420
+          secretName: {{ .Values.general.projectId }}-giftless-config
+        {{- else }}
         configMap:
           defaultMode: 420
           name: giftless-configmap
+        {{- end }}
 
 {{- end }}

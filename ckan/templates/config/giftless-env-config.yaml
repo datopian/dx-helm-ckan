@@ -1,0 +1,13 @@
+{{- if and .Values.giftless.enable .Values.giftless.config }}
+{{- range $key, $value := .Values.giftless.config }}
+  {{- if or (regexMatch "(?i)postgres(ql)?://" (toString $value)) (regexMatch "(?i)redis://" (toString $value)) (regexMatch "(?i)secret" $key) }}
+    {{- fail (printf "\n\n[SECURITY ERROR]: Detected sensitive data in '.Values.giftless.config.%s'. Move this to '.Values.giftless.env' as an encrypted string!\n" $key) }}
+  {{- end }}
+{{- end }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "{{ .Values.general.projectId }}-giftless-env-config"
+data:
+  {{- toYaml .Values.giftless.config | nindent 2 }}
+{{- end }}

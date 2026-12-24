@@ -248,6 +248,8 @@ giftless:
   image:
     repository: datopian/giftless
     tag: 0.1.2
+  # Plain (non-secret) env vars, loaded from a ConfigMap
+  config: {}
 
 postgresql:
   enable: false
