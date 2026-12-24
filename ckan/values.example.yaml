@@ -234,11 +234,20 @@ giftless:
   bucket: legacy-bucket-name
   GoogleAccountCredentials: legacy-base64-creds
 
-  # New Secure Field (Used if useSealedSecrets: true)
-  # Seal the entire giftless.yaml file using:
-  # kubeseal --raw --from-file=giftless.yaml --scope cluster-wide
+  # Plain (non-secret) env vars, loaded from a ConfigMap
+  config:
+    GIFTLESS_CONFIG_FILE: /giftless/giftless.yaml
+
+  # Used if useSealedSecrets: true. Each value is sealed for the Secret it ends up in:
+  #   the entire giftless.yaml -> <projectId>-giftless-config
+  #   the JWT key pair         -> jwt-keys (seal the PEM text, not its base64 form)
+  #   any other secret env var -> <projectId>-giftless-envvars
+  # kubeseal --raw --scope strict --namespace <ns> --name <projectId>-giftless-config --from-file=giftless.yaml
+  # kubeseal --raw --scope strict --namespace <ns> --name jwt-keys --from-file=jwt-rs256.key
   env:
     GIFTLESS_YAML_CONTENT: "AgBxp...[SEALED_ENTIRE_FILE_STRING]..."
+  JwtRs256Key: "AgBxp...[SEALED_PRIVATE_KEY]..."
+  JwtRs256KeyPub: "AgBxp...[SEALED_PUBLIC_KEY]..."
 
 postgresql:
   enable: false

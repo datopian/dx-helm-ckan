@@ -1,15 +1,15 @@
-{{- if and .Values.general.useSealedSecrets (and .Values.giftless.enable .Values.giftless.env) }}
-{{- include "ckan.validateSealedData" (dict "data" .Values.giftless.env "path" "giftless.env") }}
+{{- /* GIFTLESS_YAML_CONTENT is sealed for <projectId>-giftless-config, so it must not be repeated here. */ -}}
+{{- $env := omit (.Values.giftless.env | default dict) "GIFTLESS_YAML_CONTENT" -}}
+{{- if and .Values.general.useSealedSecrets .Values.giftless.enable $env }}
+{{- include "ckan.validateSealedData" (dict "data" $env "path" "giftless.env") }}
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
   name: "{{ .Values.general.projectId }}-giftless-envvars"
   {{- include "ckan.sealedSecretAnnotations" . | nindent 2 }}
 spec:
-  {{- with .Values.giftless.env }}
   encryptedData:
-    {{ toYaml . | nindent 4 }}
-  {{- end }}
+    {{- toYaml $env | nindent 4 }}
   template:
     metadata:
       name: "{{ .Values.general.projectId }}-giftless-envvars"

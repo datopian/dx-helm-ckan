@@ -1,17 +1,33 @@
-{{- if and .Values.general.useSealedSecrets (and .Values.giftless.enable .Values.giftless.env) }}
-{{- include "ckan.validateSealedData" (dict "data" (dict "GIFTLESS_YAML_CONTENT" .Values.giftless.env.GIFTLESS_YAML_CONTENT) "path" "giftless.env") }}
+{{- if and .Values.general.useSealedSecrets .Values.giftless.enable }}
+{{- $env := .Values.giftless.env | default dict }}
+{{- include "ckan.validateSealedData" (dict "data" (dict "GIFTLESS_YAML_CONTENT" $env.GIFTLESS_YAML_CONTENT) "path" "giftless.env") }}
+{{- include "ckan.validateSealedData" (dict "data" (dict "JwtRs256Key" .Values.giftless.JwtRs256Key "JwtRs256KeyPub" .Values.giftless.JwtRs256KeyPub) "path" "giftless") }}
+# The whole giftless.yaml, mounted by giftless and CKAN.
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
   name: "{{ .Values.general.projectId }}-giftless-config"
   {{- include "ckan.sealedSecretAnnotations" . | nindent 2 }}
 spec:
-  {{- with .Values.giftless.env }}
   encryptedData:
-    giftless.yaml: {{ .GIFTLESS_YAML_CONTENT | quote }}
-  {{- end }}
+    giftless.yaml: {{ $env.GIFTLESS_YAML_CONTENT | quote }}
   template:
     metadata:
       name: "{{ .Values.general.projectId }}-giftless-config"
+    type: Opaque
+---
+# The key pair CKAN signs with and giftless verifies with.
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: jwt-keys
+  {{- include "ckan.sealedSecretAnnotations" . | nindent 2 }}
+spec:
+  encryptedData:
+    jwt-rs256.key: {{ .Values.giftless.JwtRs256Key | quote }}
+    jwt-rs256.key.pub: {{ .Values.giftless.JwtRs256KeyPub | quote }}
+  template:
+    metadata:
+      name: jwt-keys
     type: Opaque
 {{- end }}

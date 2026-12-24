@@ -135,11 +135,13 @@ All the values that need to be overridden from the ckan chart should come under 
 ## Values For Giftless Service
 
 - `ckan.giftless.enable` - Flag to enable Giftless [default: `false`]
-- `ckan.giftless.env.GIFTLESS_YAML_CONTENT` - Base64 encoded and encrypted (`kubeseal`) string containing the entire contents of the `giftless.yaml` configuration file. **[Required if `useSealedSecrets: true`]**.
+- `ckan.giftless.config` - Plain (non-secret) environment variables for giftless, loaded from a ConfigMap.
+- `ckan.giftless.env` - Secret environment variables for giftless. With `useSealedSecrets: true`, each value is sealed for the Secret `<projectId>-giftless-envvars`, except `GIFTLESS_YAML_CONTENT`.
+- `ckan.giftless.env.GIFTLESS_YAML_CONTENT` - The entire `giftless.yaml`, sealed with `kubeseal` for the Secret `<projectId>-giftless-config`. **[Required if `useSealedSecrets: true`]**.
 - `ckan.giftless.replicaCount` - Number of replicas for giftless pods [default: `2`]
 - `ckan.giftless.port` - Port number for giftless pod [default: `5000`]
-- `ckan.giftless.JwtRs256Key` - Base64 endoded JWT RS256 private key [Required if `useSealedSecrets: false`]
-- `ckan.giftless.JwtRs256KeyPub` - Base64 endoded JWT RS256 public key [Required if `useSealedSecrets: false`]
+- `ckan.giftless.JwtRs256Key` - JWT RS256 private key. Base64 encoded if `useSealedSecrets: false`; the PEM text sealed for the Secret `jwt-keys` if `useSealedSecrets: true`. [Required]
+- `ckan.giftless.JwtRs256KeyPub` - JWT RS256 public key. Base64 encoded if `useSealedSecrets: false`; the PEM text sealed for the Secret `jwt-keys` if `useSealedSecrets: true`. [Required]
 - `ckan.giftless.GoogleAccountCredentials` - Base64 encoded Google service account credentials [Required if `useSealedSecrets: false`]
 - `ckan.giftless.project` - Google Project ID [Required if `useSealedSecrets: false`]
 - `ckan.giftless.bucket` - Google Storage bucket name (should exist) [Required if `useSealedSecrets: false`]
