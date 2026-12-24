@@ -296,7 +296,14 @@ hasura:
   config: {}
   env: {}
 
+# Datastore API. Set these values under `datastore:`; `dataAPI:` still works as the old name.
 dataAPI:
   enable: false
+  hpa:
+    enable: false
+  spot:
+    enabled: false
+    hpa:
+      enable: false
   config: {}
   env: {}

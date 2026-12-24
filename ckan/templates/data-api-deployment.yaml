@@ -1,4 +1,5 @@
-{{ if .Values.dataAPI.enable }}
+{{- $ds := (include "ckan.datastore" . | fromYaml) -}}
+{{ if $ds.enable }}
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -6,8 +7,8 @@ metadata:
   labels:
     app: data-api
 spec:
-  {{ if not .Values.dataAPI.hpa.enable }}
-  replicas: {{ .Values.dataAPI.replicaCount | default 1 }}
+  {{ if not $ds.hpa.enable }}
+  replicas: {{ $ds.replicaCount | default 1 }}
   {{ end }}
   selector:
     matchLabels:
@@ -17,36 +18,50 @@ spec:
       labels:
         app: data-api
     spec:
+      terminationGracePeriodSeconds: {{ $ds.terminationGracePeriodSeconds | default 60 }}
       {{ if .Values.general.imagePullSecrets }}
       imagePullSecrets:
         - name: {{ .Values.general.imagePullSecrets }}
       {{ end }}
       containers:
         - name: data-api
-          {{ if .Values.dataAPI.image.digest }}
-          image: {{ .Values.dataAPI.image.repository | default "datopian/data-api" }}@{{ .Values.dataAPI.image.digest }}
+          {{ if $ds.image.digest }}
+          image: {{ $ds.image.repository | default "datopian/data-api" }}@{{ $ds.image.digest }}
           {{ else }}
-          image: {{ .Values.dataAPI.image.repository | default "datopian/data-api" }}:{{ .Values.dataAPI.image.tag }}
+          image: {{ $ds.image.repository | default "datopian/data-api" }}:{{ $ds.image.tag }}
           {{ end }}
-          imagePullPolicy: {{ .Values.dataAPI.image.pullPolicy | default "Always" }}
-          {{ if .Values.dataAPI.env }}
+          imagePullPolicy: {{ $ds.image.pullPolicy | default "Always" }}
+          {{ if $ds.lifecycle }}
+          lifecycle:
+            {{ with $ds.lifecycle }}
+            {{ toYaml . | nindent 12 }}
+            {{ end }}
+          {{ else }}
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "{{ $ds.preStopSleepSeconds | default 15 }}"]
+          {{ end }}
+          {{- if or $ds.config $ds.env }}
           envFrom:
-            {{- if .Values.dataAPI.config }}
+            {{- if $ds.config }}
             - configMapRef:
                 name: {{ .Values.general.projectId }}-data-api-env-config
             {{- end }}
+            {{- if $ds.env }}
             - secretRef:
                 name: {{ .Values.general.projectId }}-data-api-envvars
-          {{ end }}
-          {{ if .Values.dataAPI.livenessProbe }}
+            {{- end }}
+          {{- end }}
+          {{ if $ds.livenessProbe }}
           livenessProbe:
-            {{ with .Values.dataAPI.livenessProbe }}
+            {{ with $ds.livenessProbe }}
             {{ toYaml . | nindent 12 }}
             {{ end }}
           {{ end }}
           resources:
-            {{ if .Values.dataAPI.resources }}
-            {{ with .Values.dataAPI.resources }}
+            {{ if $ds.resources }}
+            {{ with $ds.resources }}
             {{ toYaml . | nindent 12 }}
             {{ end }}
             {{ else }}
@@ -60,5 +75,5 @@ spec:
           ports:
             - containerPort: 3000
               protocol: TCP
-            
+
 {{ end }}

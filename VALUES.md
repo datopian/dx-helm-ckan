@@ -10,6 +10,7 @@ All the values that need to be overridden from the ckan chart should come under 
 - [Frontend (CKAN next gen)](#values-for-frontend-service)
 - [Datapusher](#values-for-datapusher-service)
 - [Giftless](#values-for-giftless-service)
+- [Datastore API](#values-for-datastore-api-service)
 - [Auth](#values-for-auth-service)
 - [Data Subscriptions](#values-for-data-subscriptions-service)
 - [SOLR](#values-for-solr-service)
@@ -161,3 +162,16 @@ All the values that need to be overridden from the ckan chart should come under 
 - `ckan.ckanmiddleware.ingress.enable` - Flag to enable Nginx Ingress
 - `ckan.ckanmiddleware.ingress.proxyBodySize` - Value for `nginx.ingress.kubernetes.io/proxy-body-size` [default: `1000m`]
 - `ckan.ckanmiddleware.resources` - Object defining resources (CPU and Memory) for ckan pod [default: `{limits: {cpu: 1000m, memory: 4Gb}, {requests: cpu: 600m memory: 2Gb}}`]
+
+## Values For Datastore API Service
+
+Set these under `ckan.datastore`. The old name `ckan.dataAPI` still works; if both are set, `datastore` wins.
+
+- `ckan.datastore.enable` - Flag to enable the Datastore API [default: `false`]
+- `ckan.datastore.config` - Plain (non-secret) environment variables, loaded from the ConfigMap `<projectId>-data-api-env-config`.
+- `ckan.datastore.env` - Secret environment variables. With `useSealedSecrets: true`, each value is sealed for the Secret `<projectId>-data-api-envvars`.
+- `ckan.datastore.replicaCount` - Number of pods when the autoscaler is off [default: `1`]
+- `ckan.datastore.hpa` - Autoscaler: `enable`, `minReplicas`, `maxReplicas`, `targetCPUUtilizationPercentage`, `targetMemoryUtilizationPercentage`.
+- `ckan.datastore.spot` - Extra pods on spot nodes: `enabled`, `replicaCount`, `hpa` (`enable`, `minReplicas`, `maxReplicas`, `cpuTarget`, `memoryTarget`), `nodeSelector`, `tolerations`, `affinity`, `resources`.
+- `ckan.datastore.terminationGracePeriodSeconds` - Time a pod gets to finish running requests [default: `60`]
+- `ckan.datastore.preStopSleepSeconds` - Wait before a pod stops, so the load balancer can drop it first [default: `15`]

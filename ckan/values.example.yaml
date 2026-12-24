@@ -294,7 +294,27 @@ hasura:
   config: {}
   env: {}
 
-dataAPI:
+# Datastore API (`dataAPI:` still works as the old name)
+datastore:
   enable: false
-  config: {}
-  env: {}
+  # Plain (non-secret) settings, loaded from the ConfigMap <projectId>-data-api-env-config
+  config:
+    LOG_LEVEL: INFO
+  # Sealed for the Secret <projectId>-data-api-envvars
+  env:
+    REDIS_URL: "AgBxp...[SEALED]..."
+  hpa:
+    enable: false
+    minReplicas: 2
+    maxReplicas: 4
+    targetCPUUtilizationPercentage: 75
+    targetMemoryUtilizationPercentage: 75
+  # Extra pods on spot nodes. Set nodeSelector, tolerations and affinity for the cluster.
+  spot:
+    enabled: false
+    hpa:
+      enable: false
+      minReplicas: 1
+      maxReplicas: 4
+      cpuTarget: 60
+      memoryTarget: 75
