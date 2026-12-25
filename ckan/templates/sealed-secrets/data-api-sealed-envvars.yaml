@@ -1,12 +1,13 @@
-{{- if and .Values.general.useSealedSecrets (and .Values.dataAPI.enable .Values.dataAPI.env) }}
-{{- include "ckan.validateSealedData" (dict "data" .Values.dataAPI.env "path" "dataAPI.env") }}
+{{- $ds := (include "ckan.datastore" . | fromYaml) -}}
+{{- if and .Values.general.useSealedSecrets (and $ds.enable $ds.env) }}
+{{- include "ckan.validateSealedData" (dict "data" $ds.env "path" "datastore.env") }}
 apiVersion: bitnami.com/v1alpha1
 kind: SealedSecret
 metadata:
   name: "{{ .Values.general.projectId }}-data-api-envvars"
   {{- include "ckan.sealedSecretAnnotations" . | nindent 2 }}
 spec:
-  {{- with .Values.dataAPI.env }}
+  {{- with $ds.env }}
   encryptedData:
     {{ toYaml . | nindent 4 }}
   {{- end }}
